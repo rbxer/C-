@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Panel</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            padding: 16px;
+            padding-bottom: 70px;
+        }
+        .header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        .icon-btn {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+        .icon-btn:active {
+            background-color: #333;
+        }
+        .balance-box {
+            background-color: #1a1a1a;
+            padding: 10px 14px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #333;
+            flex: 1;
+            gap: 10px;
+        }
+        .balance-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+        .robux-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+        .robux-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+        .package-icon {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+        .mini-icon {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+
+        .robux-text-val {
+            font-weight: bold;
+            font-size: 17px;
+            color: #fff;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+        }
+        .section-desc {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+        .input-field {
+            width: 100%;
+            background-color: #0b0b0b;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 14px;
+            color: #fff;
+            font-size: 15px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+        .input-field:focus {
+            border-color: #0055ff;
+        }
+        .btn {
+            width: 100%;
+            background-color: #2d68c4;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn:active {
+            background-color: #204f9e;
+        }
+        .sub-card {
+            background: linear-gradient(135deg, #1c1c1c, #111);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .sub-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .sub-price {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+        .sub-feature {
+            font-size: 13px;
+            color: #ccc;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .package-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #161616;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 10px;
+        }
+        .package-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .package-btn {
+            background-color: #2b2b2b;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .package-btn:active {
+            background-color: #444;
+        }
+        .collapsible-panel {
+            display: none;
+            background-color: #161616;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .collapsible-panel.active {
+            display: block;
+        }
+        .modal-header {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .quick-robux-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .quick-robux-btn {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 11px 8px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .quick-robux-btn:active {
+            background-color: #333;
+        }
+        .friend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #0b0b0b;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .friend-row:hover {
+            background-color: #1a1a1a;
+        }
+        .friend-left-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .friend-avatar-wrapper {
+            position: relative;
+            width: 40px;
+            height: 40px;
+        }
+        .friend-avatar {
+            width: 40px;
+            height: 40px;
+            background: #222;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .online-dot {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 10px;
+            height: 10px;
+            background-color: #23cc44;
+            border: 2px solid #0b0b0b;
+            border-radius: 50%;
+        }
+        .friend-meta {
+            font-size: 11px;
+            color: #888;
+            margin-top: 2px;
+        }
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-box {
+            background: #161616;
+            border: 1px solid #333;
+            padding: 24px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #2d68c4;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            display: none;
+            z-index: 3000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        .loading-container {
+            width: 100%;
+            margin-top: 5px;
+        }
+        .loading-text {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 6px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .loading-bar-bg {
+            width: 100%;
+            height: 8px;
+            background-color: #0b0b0b;
+            border: 1px solid #333;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        .loading-bar-fill {
+            width: 0%;
+            height: 100%;
+            background-color: #2d68c4;
+            border-radius: 4px;
+            transition: width 0.05s linear;
+        }
+        .success-message {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-top: 10px;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="balance-box">
+            <div class="balance-info">
+                <div class="robux-group">
+                    <!-- Logo tamamen kaldırıldı, alan boş bırakıldı -->
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="robux-icon" alt="Robux">
+                    <span id="balanceText" class="robux-text-val">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 6px;">
+            <button class="icon-btn" onclick="toggleTransferPanel()">Send Robux</button>
+            <button class="icon-btn" onclick="toggleSettingsPanel()">Settings</button>
+        </div>
+    </div>
+
+    <div id="settingsPanel" class="collapsible-panel">
+        <div class="modal-header">
+            <span>Settings & Profile</span>
+            <span style="cursor:pointer;" onclick="toggleSettingsPanel()">✕</span>
+        </div>
+        
+        <div style="font-size: 14px; margin-bottom: 5px; color: #aaa;">Roblox Username</div>
+        <input type="text" id="usernameInput" class="input-field" value="yusufomer2012" placeholder="Enter exact username...">
+
+        <div style="font-size: 14px; margin-bottom: 5px; color: #aaa;">Edit Balance</div>
+        <input type="text" id="subBalanceInput" class="input-field" value="0" placeholder="Enter new balance..." oninput="formatInputWithCommas(this)">
+
+        <button class="btn" style="margin-bottom: 10px;" onclick="saveAllSettings()">Save Changes</button>
+        <button class="btn" style="margin-bottom: 15px;" onclick="refreshProfileData()">Refresh Profile</button>
+    </div>
+
+    <div id="transferPanel" class="collapsible-panel">
+        <div class="modal-header">
+            <span>Send Robux</span>
+            <span style="cursor:pointer;" onclick="toggleTransferPanel()">✕</span>
+        </div>
+        <div class="section-desc">Search username or select from friends below.</div>
+        
+        <div style="font-size: 14px; margin-bottom: 5px; color: #aaa;">Target Username</div>
+        <input type="text" id="targetUserInput" class="input-field" placeholder="Search by username..." oninput="filterFriends(this.value)">
+
+        <div style="font-size: 14px; margin-bottom: 5px; color: #aaa;">Amount to Send</div>
+        
+        <div class="quick-robux-grid">
+            <button class="quick-robux-btn" onclick="setSendAmount(1000)"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="mini-icon" alt="R">1,000</button>
+            <button class="quick-robux-btn" onclick="setSendAmount(5000)"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="mini-icon" alt="R">5,000</button>
+            <button class="quick-robux-btn" onclick="setSendAmount(10000)"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="mini-icon" alt="R">10,000</button>
+            <button class="quick-robux-btn" onclick="setSendAmount(25000)"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="mini-icon" alt="R">25,000</button>
+            <button class="quick-robux-btn" onclick="setSendAmount(50000)"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="mini-icon" alt="R">50,000</button>
+            <button class="quick-robux-btn" onclick="setSendAmount(100000)"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="mini-icon" alt="R">100k</button>
+        </div>
+
+        <input type="text" id="sendAmountInput" class="input-field" placeholder="Or enter amount..." oninput="formatInputWithCommas(this)">
+
+        <button class="btn" onclick="promptRobuxTransferConfirmation()">Send Robux</button>
+
+        <div style="font-size: 14px; font-weight: bold; margin-top: 20px; margin-bottom: 5px;">Results / Friends (<span id="friendCountLabel">0</span>)</div>
+        <div id="friendsListContainer"></div>
+    </div>
+
+    <div class="sub-card">
+        <div class="sub-title" id="subCardTitle">Roblox Plus</div>
+        <div class="sub-price" id="subCardPrice">$4.99 / month</div>
+        <div class="sub-feature">✓ 10% off in-game items, avatars and more</div>
+        <div class="sub-feature">✓ Free private servers</div>
+        <div class="sub-feature">✓ Send Robux for free</div>
+        <button class="btn" id="subActionButton" style="margin-top: 15px;" onclick="handlePlusSubscriptionClick()">Subscribe $4.99/mo</button>
+    </div>
+
+    <div class="section-title">Robux Packages</div>
+    <div class="section-desc">Select a package to purchase securely.</div>
+
+    <div class="package-item">
+        <div class="package-left">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="package-icon" alt="R">
+            <span>22,500</span>
+        </div>
+        <button class="package-btn" onclick="openPurchaseChoice(22500, '189.99')">189.99 €</button>
+    </div>
+
+    <div class="package-item">
+        <div class="package-left">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="package-icon" alt="R">
+            <span>10,000</span>
+        </div>
+        <button class="package-btn" onclick="openPurchaseChoice(10000, '89.99')">89.99 €</button>
+    </div>
+
+    <div class="package-item">
+        <div class="package-left">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="package-icon" alt="R">
+            <span>4,500</span>
+        </div>
+        <button class="package-btn" onclick="openPurchaseChoice(4500, '39.99')">39.99 €</button>
+    </div>
+
+    <div class="package-item">
+        <div class="package-left">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="package-icon" alt="R">
+            <span>3,150</span>
+        </div>
+        <button class="package-btn" onclick="openPurchaseChoice(3150, '29.99')">29.99 €</button>
+    </div>
+
+    <div class="package-item">
+        <div class="package-left">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23ffffff' d='M256 32L448 144V368L256 480L64 368V144L256 32ZM256 94L112 178V334L256 418L400 334V178L256 94ZM192 192H320V320H192V192Z'/></svg>" class="package-icon" alt="R">
+            <span>1,700</span>
+        </div>
+        <button class="package-btn" onclick="openPurchaseChoice(1700, '16.99')">16.99 €</button>
+    </div>
+
+    <div id="transferConfirmModal" class="overlay">
+        <div class="modal-box">
+            <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+                <img id="confirmUserAvatar" src="https://tr.rbxcdn.com/150/150/AvatarHeadshot/Png" onerror="this.src='https://tr.rbxcdn.com/150/150/AvatarHeadshot/Png'" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; background: #222;" alt="Avatar">
+            </div>
+            <div id="confirmUserName" style="font-weight: bold; font-size: 16px; margin-bottom: 12px; color: #fff;"></div>
+            
+            <div id="modalContentArea">
+                <div id="confirmQuestionText" style="font-size: 14px; color: #ccc; margin-bottom: 20px; line-height: 1.4;"></div>
+                
+                <div id="modalActionButtons" style="display: flex; gap: 10px;">
+                    <button class="btn" style="background-color: #0b0b0b; border: 1px solid #333; color: #fff;" onclick="closeAllModals()">No</button>
+                    <button class="btn" style="background-color: #2d68c4;" onclick="executeRobuxTransfer()">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="overlay">
+        <div class="modal-box">
+            <div style="font-weight: bold; font-size: 16px; margin-bottom: 10px;" id="passwordModalTitle">Enter Password</div>
+            <div style="font-size: 13px; color: #aaa; margin-bottom: 15px;" id="passwordModalDesc">Enter your account password.</div>
+            <input type="password" id="securePasswordInput" class="input-field" placeholder="Password..." style="margin-bottom: 15px;">
+            <div style="display: flex; gap: 10px;">
+                <button class="btn" style="background-color: #333;" onclick="closeAllModals()">Cancel</button>
+                <button class="btn" onclick="verifyPasswordAction()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Her Girişte Şifre İsteme Ekranı (Şifre gizlendi) -->
+    <div id="loginLockModal" class="overlay" style="display: flex; z-index: 9999;">
+        <div class="modal-box">
+            <div style="font-weight: bold; font-size: 18px; margin-bottom: 10px; color: #fff;">Panel Locked</div>
+            <div style="font-size: 13px; color: #aaa; margin-bottom: 15px;">Please enter your password to access the panel.</div>
+            <input type="password" id="loginLockInput" class="input-field" placeholder="Password..." style="margin-bottom: 15px;">
+            <button class="btn" onclick="verifyLoginLock()">Unlock</button>
+        </div>
+    </div>
+
+    <div id="toast" class="notification">Success!</div>
+
+    <script>
+        let currentBalance = localStorage.getItem('roblox_balance') !== null ? Number(localStorage.getItem('roblox_balance')) : 1500000;
+        let currentUsername = localStorage.getItem('roblox_username') || 'yusufomer2012';
+        let pendingRobux = 0;
+        let pendingPrice = '';
+        let isPlusAction = false;
+
+        let activeTargetUser = "";
+        let activeTargetAmount = 0;
+        let activeTargetAvatarUrl = "https://tr.rbxcdn.com/150/150/AvatarHeadshot/Png";
+
+        const friendsList = [
+            { name: "Hddgabug", id: 374921568 }, 
+            { name: "puylgoj", id: 482910342 },   
+            { name: "iremnites", id: 593821049 }, 
+            { name: "mooshy66", id: 628941053 }   
+        ];
+
+        const globalSearchPool = [
+            { name: "Builderman", id: 1 },
+            { name: "ROBLOX", id: 2 },
+            { name: "Cid", id: 135 },
+            { name: "ch4nelle", id: 19161 },
+            { name: "xX_ProGamer_Xx", id: 363 },
+            { name: "BloxKing99", id: 484 },
+            { name: "Linkmon99", id: 138139 },
+            { name: "SharkBlox", id: 1248590 },
+            { name: "KreekCraft", id: 35118742 }
+        ];
+
+        function getRandomJoinDate() {
+            const startTimestamp = new Date('2006-01-01').getTime();
+            const endTimestamp = new Date('2026-07-25').getTime();
+            const randomTime = startTimestamp + Math.random() * (endTimestamp - startTimestamp);
+            const dateObj = new Date(randomTime);
+            
+            const options = { month: 'long', year: 'numeric' };
+            return dateObj.toLocaleDateString('en-US', options);
+        }
+
+        window.onload = function() {
+            document.getElementById('usernameInput').value = currentUsername;
+            updateDisplay();
+            checkPlusStatus();
+            renderUserList(friendsList);
+        };
+
+        function verifyLoginLock() {
+            const inputVal = document.getElementById('loginLockInput').value;
+            if (inputVal === '778112') {
+                document.getElementById('loginLockModal').style.display = 'none';
+                showNotification('Welcome back!', 2000);
+            } else {
+                alert('Incorrect password! Access denied.');
+            }
+        }
+
+        async function fetchUserIdByName(username) {
+            try {
+                let res = await fetch('https://users.roproxy.com/v1/usernames/users', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ usernames: [username], excludeBannedUsers: true })
+                });
+                let data = await res.json();
+                if (data.data && data.data.length > 0) {
+                    return data.data[0].id;
+                }
+            } catch (e) {
+                console.error(e);
+            }
+            return null;
+        }
+
+        async function renderUserList(usersToRender) {
+            const container = document.getElementById('friendsListContainer');
+            container.innerHTML = '';
+
+            let userIds = usersToRender.map(f => f.id).filter(id => id).join(',');
+
+            let avatarMap = {};
+            if (userIds) {
+                try {
+                    let response = await fetch(`https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=${userIds}&size=150x150&format=Png&isCircular=false`);
+                    let data = await response.json();
+                    if (data.data) {
+                        data.data.forEach(item => {
+                            avatarMap[item.targetId] = item.imageUrl;
+                        });
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            for (let user of usersToRender) {
+                let isOnline = Math.random() < 0.5;
+                let avatarUrl = user.id && avatarMap[user.id] ? avatarMap[user.id] : 'https://tr.rbxcdn.com/150/150/AvatarHeadshot/Png';
+                let randomJoinStr = getRandomJoinDate();
+
+                let row = document.createElement('div');
+                row.className = 'friend-row';
+                row.onclick = () => selectFriend(user.name, avatarUrl);
+
+                let dotHTML = isOnline ? '<div class="online-dot"></div>' : '';
+
+                row.innerHTML = `
+                    <div class="friend-left-info">
+                        <div class="friend-avatar-wrapper">
+                            <img class="friend-avatar" src="${avatarUrl}" onerror="this.src='https://tr.rbxcdn.com/150/150/AvatarHeadshot/Png'" alt="${user.name}">
+                            ${dotHTML}
+                        </div>
+                        <div>
+                            <div style="font-weight: bold; font-size: 14px;">${user.name}</div>
+                            <div class="friend-meta">${randomJoinStr} • Mutual Friends</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 12px; color: #2d68c4; font-weight: bold;">Select</div>
+                `;
+                container.appendChild(row);
+            }
+
+            document.getElementById('friendCountLabel').innerText = usersToRender.length;
+        }
+
+        function formatNumber(num) {
+            return num.toLocaleString('en-US');
+        }
+
+        function formatInputWithCommas(inputElement) {
+            let rawValue = inputElement.value.replace(/,/g, '').replace(/[^0-9]/g, '');
+            if (rawValue !== '') {
+                inputElement.value = Number(rawValue).toLocaleString('en-US');
+            } else {
+                inputElement.value = '';
+            }
+        }
+
+        function setSendAmount(amount) {
+            document.getElementById('sendAmountInput').value = formatNumber(amount);
+        }
+
+        function updateDisplay() {
+            document.getElementById('balanceText').innerText = formatNumber(currentBalance);
+            document.getElementById('subBalanceInput').value = formatNumber(currentBalance);
+            localStorage.setItem('roblox_balance', currentBalance);
+        }
+
+        function toggleSettingsPanel() {
+            const panel = document.getElementById('settingsPanel');
+            const transfer = document.getElementById('transferPanel');
+            transfer.classList.remove('active');
+            panel.classList.toggle('active');
+        }
+
+        function toggleTransferPanel() {
+            const panel = document.getElementById('transferPanel');
+            const settings = document.getElementById('settingsPanel');
+            settings.classList.remove('active');
+            panel.classList.toggle('active');
+        }
+
+        function saveAllSettings() {
+            const rawVal = document.getElementById('subBalanceInput').value.replace(/,/g, '');
+            const val = Number(rawVal);
+            const newName = document.getElementById('usernameInput').value.trim();
+
+            if (!isNaN(val) && val >= 0) {
+                currentBalance = val;
+                updateDisplay();
+            } else {
+                alert('Please enter a valid balance value!');
+                return;
+            }
+
+            if (newName) {
+                currentUsername = newName;
+                localStorage.setItem('roblox_username', currentUsername);
+            }
+
+            showNotification('Changes Saved Successfully!', 2000);
+        }
+
+        function refreshProfileData() {
+            const newName = document.getElementById('usernameInput').value.trim();
+            if (newName) {
+                currentUsername = newName;
+                localStorage.setItem('roblox_username', currentUsername);
+            }
+            showNotification('Profile Refreshed Successfully!', 2000);
+        }
+
+        function closeAllModals() {
+            document.getElementById('transferConfirmModal').style.display = 'none';
+            document.getElementById('passwordModal').style.display = 'none';
+        }
+
+        function selectFriend(username, avatarUrl = 'https://tr.rbxcdn.com/150/150/AvatarHeadshot/Png') {
+            document.getElementById('targetUserInput').value = username;
+            activeTargetAvatarUrl = avatarUrl;
+        }
+
+        async function filterFriends(query) {
+            query = query.toLowerCase().trim();
+            
+            if (query === '') {
+                renderUserList(friendsList);
+                return;
+            }
+
+            const combinedPool = [...friendsList, ...globalSearchPool];
+            let filtered = combinedPool.filter(user => user.name.toLowerCase().includes(query));
+
+            if (filtered.length === 0 && query.length >= 3) {
+                let searchedId = await fetchUserIdByName(query);
+                filtered.push({
+                    name: query,
+                    id: searchedId ? searchedId : Math.floor(Math.random() * 900000000) + 100000000
+                });
+            } else if (filtered.length === 0) {
+                filtered.push({
+                    name: document.getElementById('targetUserInput').value.trim(),
+                    id: null
+                });
+            }
+
+            renderUserList(filtered);
+        }
+
+        async function promptRobuxTransferConfirmation() {
+            const user = document.getElementById('targetUserInput').value.trim();
+            const rawAmount = document.getElementById('sendAmountInput').value.replace(/,/g, '');
+            const amount = Number(rawAmount);
+
+            if (!user) {
+                alert('Please select or enter a username!');
+                return;
+            }
+            if (isNaN(amount) || amount <= 0) {
+                alert('Please select or enter a valid amount!');
+                return;
+            }
+            if (currentBalance < amount) {
+                alert('Insufficient balance!');
+                return;
+            }
+
+            activeTargetUser = user;
+            activeTargetAmount = amount;
+
+            let targetId = await fetchUserIdByName(user);
+            if (targetId) {
+                try {
+                    let res = await fetch(`https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=${targetId}&size=150x150&format=Png&isCircular=false`);
+                    let data = await res.json();
+                    if (data.data && data.data.length > 0) {
+                        activeTargetAvatarUrl = data.data[0].imageUrl;
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            toggleTransferPanel();
+
+            document.getElementById('modalContentArea').innerHTML = `
+                <div id="confirmQuestionText" style="font-size: 14px; color: #ccc; margin-bottom: 20px; line-height: 1.4;"></div>
+                <div id="modalActionButtons" style="display: flex; gap: 10px;">
+                    <button class="btn" style="background-color: #0b0b0b; border: 1px solid #333; color: #fff;" onclick="closeAllModals()">No</button>
+                    <button class="btn" style="background-color: #2d68c4;" onclick="executeRobuxTransfer()">Yes</button>
+                </div>
+            `;
+
+            document.getElementById('confirmUserAvatar').src = activeTargetAvatarUrl;
+            document.getElementById('confirmUserName').innerText = activeTargetUser;
+            document.getElementById('confirmQuestionText').innerHTML = `Are you sure you want to send <strong>${formatNumber(activeTargetAmount)}</strong> Robux to <strong>${activeTargetUser}</strong>?`;
+            
+            document.getElementById('transferConfirmModal').style.display = 'flex';
+        }
+
+        function executeRobuxTransfer() {
+            const contentArea = document.getElementById('modalContentArea');
+            contentArea.innerHTML = `
+                <div class="loading-container">
+                    <div class="loading-text">Loading...</div>
+                    <div class="loading-bar-bg">
+                        <div id="loadingBarFill" class="loading-bar-fill"></div>
+                    </div>
+                </div>
+            `;
+
+            const fixedTotalTime = 2500;
+            const stepInterval = 50;
+            const totalSteps = fixedTotalTime / stepInterval;
+            let currentStep = 0;
+
+            const barFill = document.getElementById('loadingBarFill');
+            const interval = setInterval(() => {
+                currentStep++;
+                let progress = (currentStep / totalSteps) * 100;
+                if (progress > 100) progress = 100;
+                barFill.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    contentArea.innerHTML = `<div class="success-message">Robux sent successfully</div>`;
+                    
+                    showNotification(`Successfully sent ${formatNumber(activeTargetAmount)} Robux to @${activeTargetUser}!`, 3500);
+
+                    setTimeout(() => {
+                        closeAllModals();
+                        currentBalance -= activeTargetAmount;
+                        updateDisplay();
+
+                        document.getElementById('targetUserInput').value = '';
+                        document.getElementById('sendAmountInput').value = '';
+                        activeTargetAvatarUrl = 'https://tr.rbxcdn.com/150/150/AvatarHeadshot/Png';
+                    }, 1500);
+                }
+            }, stepInterval);
+
+            showNotification('Connecting to server...', 800);
+
+            setTimeout(() => {
+                showNotification('Searching for player...', 800);
+            }, 900);
+
+            setTimeout(() => {
+                showNotification('Sending Robux to user...', 800);
+            }, 1700);
+        }
+
+        function handlePlusSubscriptionClick() {
+            const expiryTime = localStorage.getItem('roblox_plus_expiry');
+            const now = new Date().getTime();
+
+            if (expiryTime && now < Number(expiryTime)) {
+                showNotification('You already have an active Roblox Plus subscription!', 3000);
+                return;
+            }
+
+            isPlusAction = true;
+            pendingRobux = 5000;
+            pendingPrice = '$4.99';
+            openPasswordModal();
+        }
+
+        function checkPlusStatus() {
+            const expiryTime = localStorage.getItem('roblox_plus_expiry');
+            const now = new Date().getTime();
+            const btn = document.getElementById('subActionButton');
+            const title = document.getElementById('subCardTitle');
+            const priceDesc = document.getElementById('subCardPrice');
+
+            if (expiryTime && now < Number(expiryTime)) {
+                title.innerText = "Roblox Plus Active";
+                priceDesc.innerText = "Active Subscription";
+                btn.innerText = "You Already Have";
+                btn.style.backgroundColor = "#444";
+            } else {
+                title.innerText = "Roblox Plus";
+                priceDesc.innerText = "$4.99 / month";
+                btn.innerText = "Subscribe $4.99/mo";
+                btn.style.backgroundColor = "#2d68c4";
+                localStorage.removeItem('roblox_plus_expiry');
+            }
+        }
+
+        function openPurchaseChoice(robuxAmount, price) {
+            isPlusAction = false;
+            pendingRobux = robuxAmount;
+            pendingPrice = price;
+            openPasswordModal();
+        }
+
+        function openPasswordModal() {
+            document.getElementById('passwordModalTitle').innerText = 'Confirm Purchase';
+            document.getElementById('passwordModalDesc').innerText = isPlusAction ? 'Enter password to subscribe Roblox Plus ($4.99):' : `Enter password to purchase ${formatNumber(pendingRobux)} Robux (${pendingPrice}):`;
+            document.getElementById('securePasswordInput').value = '';
+            document.getElementById('passwordModal').style.display = 'flex';
+        }
+
+        function verifyPasswordAction() {
+            const passVal = document.getElementById('securePasswordInput').value;
+            closeAllModals();
+
+            if (passVal !== '778112') {
+                showNotification('Incorrect password! Transaction failed.', 3000);
+                return;
+            }
+
+            showNotification('Connecting to server...', 800);
+            setTimeout(() => {
+                showNotification('Fetching data from server...', 800);
+            }, 800);
+            setTimeout(() => {
+                finishPurchase();
+            }, 1800);
+        }
+
+        function finishPurchase() {
+            if (isPlusAction) {
+                const twoHoursLater = new Date().getTime() + (2 * 60 * 60 * 1000);
+                localStorage.setItem('roblox_plus_expiry', twoHoursLater);
+                checkPlusStatus();
+                showNotification('Successfully subscribed to Roblox Plus!', 3500);
+            } else {
+                currentBalance += pendingRobux;
+                updateDisplay();
+                showNotification(`Successfully purchased ${formatNumber(pendingRobux)} Robux! (${pendingPrice} charged)`, 3500);
+            }
+            isPlusAction = false;
+        }
+
+        function showNotification(msg, duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            
+            if (window.toastTimeout) clearTimeout(window.toastTimeout);
+
+            window.toastTimeout = setTimeout(() => {
+                toast.style.display = 'none';
+            }, duration);
+        }
+    </script>
+</body>
+</html>
